@@ -14,7 +14,7 @@ The main query logic in DATAWAVE makes use of 4 main tables in Accumulo: shard, 
 # Query
 The basic components that uniquely identify a document is the ShardId + Datatype + UID.  So the goal of a query is to derive those components and match all of the fields in the document.  A query is composed of a JEXL query or LUCENE like query, a date range, the query logic name, and potentially other query parameters.  The general process for the main query logic (EventQuery) is as follows:
 
-1. Query Planning
+1. [Query Planning](https://github.com/NationalSecurityAgency/datawave/wiki/DATAWAVE-Query#query-planning)
 2. Scan global index
 * Fieldvalue’ + Fieldname → Shardid + Datatype + UID*
 * Note that we may not have a UID if the UID list is empty because there are more than 20 documents with the same fieldname, fieldvalue’, shardid, and datatype.
