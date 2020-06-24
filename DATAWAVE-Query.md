@@ -34,7 +34,7 @@ The first thing that happens is query planning which means turning the query int
 3. unfielded expansion
 * value → (FIELD1==value || FIELD2==value)
 * regex → (FIELD1==value1 || FIELD2==value2)
-* regex → ((ExceededValueThreshold=true) && (FIELD1=~regex))   (NOTE: This is the query form that results in an Ivarator.  This happens when the number of values matching the regex exceeds a configured threshold.)
+* regex → ((ExceededValueThreshold=true) && (FIELD1=~regex))   (NOTE: This is the query form that results in an [Ivarator](https://github.com/NationalSecurityAgency/datawave/wiki/DATAWAVE-Query#ivarator).  This happens when the number of values matching the regex exceeds a configured threshold.)
 4. normalize
 * FIELD=value → FIELD=value’
 5. pushdown
@@ -73,7 +73,7 @@ Then if we union with the third term (because of the || boolean) we get:
 So this gives us one shard range and three document ranges.  The shard range will require going to the field index to get the UIDs, but the document ranges can go directly to pulling out the documents for evaluation.
 
 ### Scan the field index
-Scanning the field index is basically identical to scanning the global index except that in this case we can handle the ExceededValueThreshold expressions (Ivarator).
+Scanning the field index is basically identical to scanning the global index except that in this case we can handle the ExceededValueThreshold expressions ([Ivarator](https://github.com/NationalSecurityAgency/datawave/wiki/DATAWAVE-Query#ivarator)).
 Given the following query:
 
 > (FIELD1==value1 && FIELD2==value2) || ((ExceededValueThreshold=true) && (FIELD3=~value3))
@@ -82,7 +82,7 @@ This will result in three scans which result in UID lists in sorted order:
 
 1. FIELD1==value1 → uid1, uid2, uid3
 2. FIELD2==value2 → uid1, uid3
-3. FIELD3==value3 → uid2, uid4, uid5 (see Ivarator section)
+3. FIELD3==value3 → uid2, uid4, uid5 (see [Ivarator](https://github.com/NationalSecurityAgency/datawave/wiki/DATAWAVE-Query#ivarator) section)
 
 If we intersect the first two terms (because of the && boolean) we get:
 
