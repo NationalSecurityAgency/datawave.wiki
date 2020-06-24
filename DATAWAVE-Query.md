@@ -18,9 +18,9 @@ The basic components that uniquely identify a document is the ShardId + Datatype
 2. [Scan global index](https://github.com/NationalSecurityAgency/datawave/wiki/DATAWAVE-Query#scan-global-index)
 * Fieldvalue’ + Fieldname → Shardid + Datatype + UID*
 * Note that we may not have a UID if the UID list is empty because there are more than 20 documents with the same fieldname, fieldvalue’, shardid, and datatype.
-3. If we do not have a UID, then scan the field index
+3. If we do not have a UID, then [scan the field index](https://github.com/NationalSecurityAgency/datawave/wiki/DATAWAVE-Query#scan-the-field-index)
 * Shardid + Datatype + Fieldvalue’ + Fieldname → UID
-4. Pull out the document
+4. [Pull out the document](https://github.com/NationalSecurityAgency/datawave/wiki/DATAWAVE-Query#pull-out-the-document)
 * Shardid + Datatype + UID → Fieldnames + Fieldvalues
 5. Evaluate the documents
 * Fieldnames + Fieldvalues + Query → match (or not)
