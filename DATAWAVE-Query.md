@@ -94,7 +94,7 @@ Then if we union with the third term (because of the || boolean) we get:
 
 Since we are already scanning the shard, we can go directly to those documents within the same iterator/scan for the next step
 
-##### Ivarator
+### Ivarator
 The reason an Ivarator is required to scan the field index is that when the expression can match multiple values, then the UIDs being pulled out of the field index will not be in sorted order given the structure of the field index.  In order to do the intersections and unions as required by the boolean logic, each of the streams of uids being pulled out must be in sorted order.  The field index is constructed as follows:
 
 | shardId | fi \0 Fieldname | Fieldvalue’ \0 Datatype \0 UID |
@@ -107,5 +107,6 @@ So the scan of the field index may result in the following stream of UIDs: uid2,
 
 ### Pull out the document
 Given the shardid, datatype, and uid we can directly scan for all of the fieldname, fieldvalue pairs that correspond to the document.  Note that if we scanned the field index first then the document will already be filled with the “index only” fieldname, fieldvalue pairs.  If we did not scan the field index first and we have “index only “ fields in the query, then we will pull those values directly out of the field index as well.  Everything exists in the same shard, and hence is located in the same table so we can bounce between the field index and the document in the same scan.  In then end we will have a set of fieldname, fieldvalue pairs that can be used for the final evaluation
-#### Evaluate the document
+
+### Evaluate the document
 Evaluating the document is running the full set of boolean logic, functions, etc against the set of fieldname, fieldvalue pairs.  In the end we will either have a match or we will not.  If we have a match, then the document as a set of fieldname, fieldvalue pairs are returned back to the client.
