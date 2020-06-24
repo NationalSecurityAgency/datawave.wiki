@@ -22,7 +22,7 @@ The basic components that uniquely identify a document is the ShardId + Datatype
 * Shardid + Datatype + Fieldvalue’ + Fieldname → UID
 4. [Pull out the document](https://github.com/NationalSecurityAgency/datawave/wiki/DATAWAVE-Query#pull-out-the-document)
 * Shardid + Datatype + UID → Fieldnames + Fieldvalues
-5. Evaluate the documents
+5. [Evaluate the documents](https://github.com/NationalSecurityAgency/datawave/wiki/DATAWAVE-Query#evaluate-the-document)
 * Fieldnames + Fieldvalues + Query → match (or not)
 
 ### Query Planning
