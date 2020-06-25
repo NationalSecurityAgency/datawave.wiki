@@ -34,7 +34,7 @@ The first thing that happens is query planning which means turning the query int
 3. unfielded expansion
 * value → (FIELD1==value || FIELD2==value)
 * regex → (FIELD1==value1 || FIELD2==value2)
-* regex → ((ExceededValueThreshold=true) && (FIELD1=~regex))   (NOTE: This is the query form that results in an [Ivarator](https://github.com/NationalSecurityAgency/datawave/wiki/DATAWAVE-Query#ivarator).  This happens when the number of values matching the regex exceeds a configured threshold.)
+* regex → ((ExceededValueThreshold=true) && (FIELD1=~regex))   (NOTE: This is the query form that results in an [Ivarator](https://github.com/NationalSecurityAgency/datawave/wiki/DATAWAVE-Query#ivarator).  This happens when the number of values matching the regex (or range below) exceeds a configured threshold.)
 4. normalize
 * FIELD=value → FIELD=value’
 5. pushdown
