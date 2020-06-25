@@ -29,23 +29,23 @@ The basic components that uniquely identify a document is the ShardId + Datatype
 The first thing that happens is query planning which means turning the query into one that can be run against the index is composed of these main steps:
 1. apply query model (found in DatawaveMetadata table)
 * FIELD=value → (FIELD1==value || FIELD2==value)
-2. expand functions
+2. expand functions: this will add a query suitable to find the ranges needed to match the function.
 * function() → (function() && (index query))
-3. unfielded expansion
+3. unfielded expansion: this will expand the terms where the fieldnames were not specified
 * value → (FIELD1==value || FIELD2==value)
 * regex → (FIELD1==value1 || FIELD2==value2)
 * regex → ((ExceededValueThreshold=true) && (FIELD1=~regex))   (NOTE: This is the query form that results in an [Ivarator](https://github.com/NationalSecurityAgency/datawave/wiki/DATAWAVE-Query#ivarator).  This happens when the number of values matching the regex (or range below) exceeds a configured threshold.)
-4. normalize
+4. normalize: this will normalize the values to match those put in the index.
 * FIELD=value → FIELD=value’
-5. pushdown
+5. pushdown: this will delay the terms (meaning DO NOT use the index) where the selectivity is too low or cannot be used (index-only)
 * FIELD=value → ((ASTDelayed=true) && (FIELD==value))
 * FIELD=~regex → ((ASTDelayed=true) && (FIELD=~regex))
-6. expand regex/ranges
+6. expand regex/ranges: this uses the global index to expand a regex or range into specific values.  Additional [Ivarators](https://github.com/NationalSecurityAgency/datawave/wiki/DATAWAVE-Query#ivarator) may be signaled here with ExceededValueThreshold markers.
 * FIELD=~regex → (FIELD==value1 || FIELD==value2)
 * (FIELD>value1 && FIELD<value2) → (FIELD==value1 || FIELD==value2)
 * FIELD=~regex → ((ExceededValueThreshold=true) && (FIELD=~regex))
 * (FIELD>value1 && FIELD<value2) → ((ExceededValueThreshold=true) && (FIELD>value1 && FIELD<value2))
-7. pullup
+7. pullup: This will un-delay the terms (meaning use the index) as required to be able to appropriately execute the query.
 * ((ASTDelayed=true) && (FIELD==value)) → FIELD==value
 * ((ASTDelayed=true) && (FIELD=~regex)) → FIELD=~regex
 8. expand regex/ranges (same as above)
