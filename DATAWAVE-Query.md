@@ -30,7 +30,7 @@ The first thing that happens is query planning which means turning the query int
 1. apply query model (found in DatawaveMetadata table)
 * FIELD=value → (FIELD1==value || FIELD2==value)
 2. expand functions: this will add a query suitable to find the ranges needed to match the function.
-* function() → (function() && (index query))
+* function() → (function() && (query))
 3. unfielded expansion: this will expand the terms where the fieldnames were not specified
 * value → (FIELD1==value || FIELD2==value)
 * regex → (FIELD1==value1 || FIELD2==value2)
