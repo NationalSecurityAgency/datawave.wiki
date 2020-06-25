@@ -56,7 +56,7 @@ Given the following query:
 
 > (FIELD1==value1 && FIELD2==value2) || FIELD3==value3
 
-This will result in three scans:
+This will result in three scans each resulting in a stream of shard and document ranges:
 
 1. FIELD1==value1 → shard1+dt1, shard1+dt2, shard2+dt1+uid1, shard2+dt1+uid1
 2. FIELD2==value2 → shard1+dt1, shard2+dt1
@@ -65,6 +65,7 @@ This will result in three scans:
 If we intersect the first two terms (because of the && boolean) we get:
 
 * shard1+dt1, shard2+dt1+uid1, shard2+dt1+uid1
+The shard2+dt1 range exists for FIELD2=value2, and we have UIDs therein matching the FIELD1=value1.  So only those UIDs potentially contain both terms and hence the intersections produces the document ranges.
 
 Then if we union with the third term (because of the || boolean) we get:
 
