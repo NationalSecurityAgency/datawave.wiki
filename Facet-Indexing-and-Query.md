@@ -39,7 +39,10 @@ The `facetMetadata` table records which pivot/facet field pairs we have seen:
 
 
 ```
-
+NETWORK_NAME\x00EMBEDDED_CAST_PERSON_GENDER pv: []
+NETWORK_NAME\x00GENRES pv: []
+NETWORK_NAME\x00NETWORK_NAME pv: []
+NETWORK_NAME\x00RATING_AVERAGE pv: []
 ```
 
 The `facetHashes` table holds the one-to-many mapping between a field value hash and the values for that field.
