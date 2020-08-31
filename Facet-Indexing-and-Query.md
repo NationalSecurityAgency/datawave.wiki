@@ -6,6 +6,17 @@
 | facetHashes | Hashes for fields with a large number values | field value hash | field value | none | none |
 | facetMetadata | Tracks pivot/facet pairs | pivot field name \0 pivot field value | 'pv' | none | none |
 
+### Precomputed Facet Example
+
+The ingest configuration for the `myjson` datatype (`myjson-ingest-config.xml`) contains the configuration directive:
+
+```
+   <property>
+        <name>myjson.facet.category.name.network</name>
+        <value>NETWORK_NAME;GENRES,EMBEDDED_CAST_PERSON_GENDER,RATING_AVERAGE</value>
+    </property>
+```
+
 
 The `facets` table entries looks like (with values omitted..)
 ```
