@@ -4,7 +4,9 @@ Work in Progress
 
 | Table | Purpose | Row | Column Family | Column Qualifier | Value |
 | --- | --- | --- | --- | --- | --- |
-| facets | Holds cardinality for pivot/facet pairs | pivot field value \0 facet field value \0 datatype | pivot field name \0 facet field name | datestamp | Serialized HyperLogLog Plus |
+| facets | Holds cardinality for pivot/facet pairs | pivot field value \0 facet field value \0 datatype | pivot field name \0 facet field name | 
+datestamp | Serialized HyperLogLog Plus |
+| | Cardinality hash reference |  pivot field value \0 facet hash \0 datatype | pivot field name \0 facet field name '.hash' | datestamp | Serialized HyperLogLog Plus |
 | facetHashes | Hashes for fields with a large number values | field value hash | field value | none | none |
 | facetMetadata | Tracks pivot/facet pairs | pivot field name \0 pivot field value | 'pv' | none | none |
 
