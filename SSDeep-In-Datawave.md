@@ -44,3 +44,30 @@ appear in the same bucket.
 Bucket and chunk are encoded as single characters, so Row ID's will be ngram size + 2.
 
 The encoded chunk index is included a second time in the column family for isolation (if we want to take advantage of this).
+
+## SSDeep Similarity Query Logic
+
+The [SSDeepSimilarityQueryLogic](https://github.com/NationalSecurityAgency/datawave/blob/43ca0fa1cf46b33cfb2df876984aa97c75b7ad1a/warehouse/query-core/src/main/java/datawave/query/tables/SSDeepSimilarityQueryLogic.java) introduced in [PR #2085](https://github.com/NationalSecurityAgency/datawave/pull/2085) takes one or more SSDeep Hashes, generates nGrams of a predetermined size and searches for each of these in the `ssdeepIndex` table, matching only those nGrams in the index with a compatible chunk size. Each ssdeep hash in the index that corresponds to one of these ngrams is returned in the query result set. Query results are scored two ways: (1) the original scoring algorithm based on the number of overlapping ngrams between the query and matching hatch (2) [PR #2129](https://github.com/NationalSecurityAgency/datawave/pull/2129) adds a weighted score between 0-100 that is based on the edit distance between the query hash and matching hash, with better matches ranked higher and poor matches ranked closer to zero.
+
+The SSDeep Similarity Query Logic returns matches as they are found by a BatchScanner in Accumulo and does not attempt to sort or rank returned matches based on scores. To mitigate some of the issues related to unranked matches, PR #2129 also adds the ability to specify a minimum score threshold, where matches below a certain score will be dropped from the result set.
+
+[PR #2236](https://github.com/NationalSecurityAgency/datawave/pull/2236) refactors the SSdeepSimilarityQueryLogic so that scores are calculated in the query logic implementation itself instead of being calculated in the query transformer component. This enables chaining the output of the ssdeep similarity logic with other query logics more effectively because scores can be readily merged into the output of the second logics in the chain.   
+
+## Prototype SSDeep Ingest Handler
+
+In order to support improved testing of the SSDeep query code, and integration between the SSDeep similarity query code and other Datawave query logics (e.g, the Discovery Query Logic and Event Query Logic), [PR #2229](https://github.com/NationalSecurityAgency/datawave/pull/2229) moves the SSDeep-related classes to the `ssdeep-common` submodule. 
+
+[PR #2230](https://github.com/NationalSecurityAgency/datawave/pull/2230) builds on this by implements both a prototype [SSDeepIngestHandler](https://github.com/NationalSecurityAgency/datawave/blob/d8920c7c575a90a522bda660035ca9a9c3d9ace0/warehouse/ingest-ssdeep/src/main/java/datawave/ingest/mapreduce/handler/ssdeep/SSDeepIndexHandler.java), and [components for the query test framework](https://github.com/NationalSecurityAgency/datawave/tree/d8920c7c575a90a522bda660035ca9a9c3d9ace0/warehouse/query-core/src/test/java/datawave/query/tables/ssdeep/testframework) that provide the ability to load SSDeep hashes into both an `ssdeepIndex` table and the standard Datawave shard (and related tables). PR #2230 includes unit tests that exercise this capability using the test framework and an in-memory accumulo instance.
+
+## Chained SSDeep and Discovery Query
+
+[PR #2242](https://github.com/NationalSecurityAgency/datawave/pull/2242) implements the chained SSDeep Similarity and Discovery Query. This will allow a user to query for one-or-more SSDeep hashes, find similar hashes in the `ssdeepIndex` table and then query the standard Datawave shard tables for items that are related to those matching hashes. The results returned not only include the standard Discovery query output, but also include the corresponding query hash and scores that resulted in the return of the discovered data.
+
+## Chained SSDeep and Event Query
+
+A future PR will implement a chained SSDeep Similarity and Event Query. Like the Chained Discovery Query, this will allow a user to query for one or more SSDeep hashes to find similar hashes from the ssdeepIndex table and then run an Event query on the standard Datawave shard tables for items that have those similar hashes. Once again, the standard event results will be enriched by the query hash and scores that resulted in the return of the event data.
+
+
+
+
+
