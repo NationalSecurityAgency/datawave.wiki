@@ -41,7 +41,7 @@ appear in the same bucket.
 | ----------- | --------- | -------------------------------------------------- | ------------------- |------------------|-------|
 | ssdeepIndex | Index Row | Encoded Bucket, Encoded Chunk Index, SSDeep Ngram  | Encoded Chunk Index | SSDeep Hash      | Empty |
 
-Bucket and chunk are encoded as single characters, so Row ID's will be ngram size + 2.
+The bucket is encoded with two characters and the chunk is encoded a single character, so Row ID's will be ngram size + 3.
 
 The encoded chunk index is included a second time in the column family for isolation (if we want to take advantage of this).
 
